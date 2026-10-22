@@ -13,6 +13,7 @@ node tests/unit-luz-contenido.mjs
 node tests/unit-itp.mjs
 node tests/unit-nevera.mjs
 node tests/unit-sueldo.mjs
+node tests/unit-calendario.mjs
 node tests/e2e.cjs
 node tests/e2e-captions.cjs
 node tests/e2e-luz.cjs

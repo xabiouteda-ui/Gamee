@@ -14,6 +14,7 @@ import { RULES } from "./assets/js/luz/core.js";
 import { computeStudy, studyCSV } from "./assets/js/luz/estudio.js";
 import { itpRegionPages, ITP_SLUGS } from "./scripts/itp-pages.mjs";
 import { sueldoPages, sueldoGuias, sueldoTabla, sueldoTablaMes } from "./scripts/sueldo-pages.mjs";
+import { calendarioPages, calTablaTodas, calTablaNacional, CAL_DIR } from "./scripts/calendario-pages.mjs";
 // Sueldos «X euros brutos» que se quedan en Google (los más buscados); el resto lleva noindex.
 const SUELDOS_INDEXADOS = [18000, 20000, 22000, 24000, 25000, 28000, 30000, 35000, 40000, 50000];
 
@@ -49,7 +50,7 @@ function proBuy() {
 
 const UI = {
   es: {
-    home: "Inicio", transcribe: "Audio a texto", captions: "Subtítulos", luz: "Tarifa de luz", sueldo: "Sueldo neto", guias: "Guías", faq: "Preguntas frecuentes", privacy: "Privacidad", legal: "Aviso legal",
+    home: "Inicio", transcribe: "Audio a texto", captions: "Subtítulos", luz: "Tarifa de luz", sueldo: "Sueldo neto", calendario: "Calendario 2027", guias: "Guías", faq: "Preguntas frecuentes", privacy: "Privacidad", legal: "Aviso legal",
     contact: "Contacto", money: "Cómo ganamos dinero", about: "Quién lo hace", skip: "Saltar al contenido", tagline: "Transcripción de audio y vídeo gratis y privada",
     footerNote: "Herramientas gratuitas financiadas con publicidad. Tus audios y vídeos se procesan en tu dispositivo.",
     related: "Más herramientas gratis",
@@ -65,12 +66,16 @@ const UI = {
 };
 
 const LINKS = {
-  es: { home: "", transcribe: "pasar-audio-a-texto/", captions: "subtitulos-animados/", luz: "luz/", luzhoy: "luz/precio-luz-hoy.html", itp: "calculadora-itp-coche/", sueldo: "calculadora-sueldo-neto/", guias: "guias/", nevera: "que-cocinar-con-lo-que-tengo/", faq: "preguntas-frecuentes.html", privacy: "privacidad.html", legal: "aviso-legal.html", contact: "contacto.html", money: "como-ganamos-dinero.html", about: "sobre-nosotros.html" },
+  es: { home: "", transcribe: "pasar-audio-a-texto/", captions: "subtitulos-animados/", luz: "luz/", luzhoy: "luz/precio-luz-hoy.html", itp: "calculadora-itp-coche/", sueldo: "calculadora-sueldo-neto/", calendario: "calendario-laboral-2027/", guias: "guias/", nevera: "que-cocinar-con-lo-que-tengo/", faq: "preguntas-frecuentes.html", privacy: "privacidad.html", legal: "aviso-legal.html", contact: "contacto.html", money: "como-ganamos-dinero.html", about: "sobre-nosotros.html" },
   en: { home: "en/", transcribe: "en/audio-to-text/", captions: "en/animated-captions/", faq: "en/faq.html", privacy: "en/privacy.html", legal: "en/legal.html", contact: "en/contact.html", money: "en/how-we-make-money.html" },
 };
 
 // Tarjetas de herramientas (portada y enlaces cruzados al final de cada herramienta).
 const CARDS = [
+  {
+    tool: "calendario", icon: "M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1ZM5 9v10h14V9H5Zm2 2h3v3H7v-3Z",
+    es: { title: "Calendario laboral 2027", text: "Festivos de tu comunidad, días laborables y el planificador de puentes para sacar más días libres." },
+  },
   {
     tool: "transcribe", icon: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 0 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21a1 1 0 1 1-2 0v-2.07A7 7 0 0 1 5 12Z",
     es: { title: "Pasar audio a texto", text: "Transcribe notas de voz, clases, entrevistas y vídeos. Descarga TXT, SRT o VTT." },
@@ -119,6 +124,7 @@ function readPages() {
   }
   pages.push(...itpRegionPages(site.ownerName));
   pages.push(...sueldoPages(site.ownerName), ...sueldoGuias(site.ownerName));
+  pages.push(...calendarioPages(site.ownerName));
   if (!neveraOn) for (const p of pages) if (p.tool === "nevera") p.noindex = true;
   // Calidad para AdSense («contenido de poco valor»): la versión inglesa es escasa y casi nadie la busca, y las
   // páginas «X euros brutos» se parecen mucho entre sí. Siguen accesibles, pero fuera de Google y del sitemap,
@@ -145,6 +151,7 @@ const TOOLS = {
   nevera: { partial: "nevera.html", strings: { es: {}, en: {} }, script: "assets/js/nevera/app.js", category: "LifestyleApplication" },
   itp: { partial: "itp.html", strings: { es: {}, en: {} }, script: "assets/js/itp/app.js", category: "FinanceApplication" },
   sueldo: { partial: "sueldo.html", strings: { es: {}, en: {} }, script: "assets/js/sueldo/app.js", category: "FinanceApplication" },
+  calendario: { partial: "calendario.html", strings: { es: {}, en: {} }, script: "assets/js/calendario/app.js", category: "UtilitiesApplication" },
 };
 const toolOf = (page) => (page.tool === true ? "transcribe" : page.tool || null);
 
@@ -278,6 +285,7 @@ function toolHtml(tool, lang, page) {
     .replace(page.itpCcaa ? `<option value="${page.itpCcaa}">` : /$^/, `<option value="${page.itpCcaa}" selected>`)
     .replace(page.itpCcaa ? "comprado en Madrid." : /$^/, () => `comprado en ${page.itpNombre}.`)
     .replace(page.itpCcaa ? '<span id="itp-slip-ccaa">Comunidad de Madrid</span>' : /$^/, () => `<span id="itp-slip-ccaa">${page.itpNombre}</span>`)
+    .replace(/\{\{cal\.ccaa\}\}/g, () => esc(page.cal?.ccaa || "madrid"))
     .replace(/\{\{s\.(\w+)\}\}/g, (_, k) => {
       const sd = page.sueldo || {};
       if (k === "bruto") return String(sd.bruto || 30000);
@@ -323,13 +331,14 @@ function appSchema(page, url) {
 
 // Secciones del sitio: cada página de guía se agrupa con su herramienta para las migas de pan y el enlazado interno.
 const SECTIONS = {
-  es: { guias: { href: "guias/", label: "Guías" }, sueldo: { href: "calculadora-sueldo-neto/", label: "Sueldo neto" }, itp: { href: "calculadora-itp-coche/", label: "ITP coches" }, luz: { href: "luz/", label: "Luz" }, captions: { href: "subtitulos-animados/", label: "Subtítulos" }, transcribe: { href: "pasar-audio-a-texto/", label: "Audio a texto" } },
+  es: { calendario: { href: "calendario-laboral-2027/", label: "Calendario laboral 2027" }, guias: { href: "guias/", label: "Guías" }, sueldo: { href: "calculadora-sueldo-neto/", label: "Sueldo neto" }, itp: { href: "calculadora-itp-coche/", label: "ITP coches" }, luz: { href: "luz/", label: "Luz" }, captions: { href: "subtitulos-animados/", label: "Subtítulos" }, transcribe: { href: "pasar-audio-a-texto/", label: "Audio a texto" } },
   en: { captions: { href: "en/animated-captions/", label: "Captions" }, transcribe: { href: "en/audio-to-text/", label: "Audio to text" } },
 };
 function sectionOf(page) {
   if (page.section !== undefined) return page.section;
   const dir = page.slug.includes("/") ? page.slug.replace(/^en\//, "").split("/")[0] : "";
   if (dir === "guias") return "guias";
+  if (dir === CAL_DIR) return "calendario";
   if (dir === "luz") return "luz";
   if (dir === "calculadora-itp-coche") return "itp";
   if (dir === "calculadora-sueldo-neto") return "sueldo";
@@ -512,6 +521,8 @@ function layout(page, pagesBySlug) {
     .replace("{{study}}", () => studyHtml())
     .replace("{{sueldoTabla}}", () => sueldoTabla(page.sueldo?.bruto ?? null, root))
     .replace("{{sueldoTablaMes}}", () => sueldoTablaMes())
+    .replace("{{calTablaTodas}}", () => calTablaTodas(root))
+    .replace("{{calTablaNacional}}", () => calTablaNacional())
     .replace("{{homeLuz}}", () => homeLuz(root))
     .replace("{{byline}}", () => page.article ? byline(page.article, root) : "")
     .replace("{{guiasLista}}", () => guiasLista(pagesBySlug, root))
@@ -566,7 +577,7 @@ ${page.fonts ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossori
   <div class="wrap header-inner">
     <a class="brand" href="${href(L.home)}">${LOGO}<span>${esc(site.siteName)}</span></a>
     <nav aria-label="${lang === "es" ? "Principal" : "Main"}">
-      ${["transcribe", "captions", "luz", "sueldo", "guias"].filter((k) => L[k] && pagesBySlug.has(L[k] + "index.html")).map((k) => nav(k, ui[k], tool === k)).join("\n      ")}
+      ${["calendario", "sueldo", "luz", "transcribe", "guias"].filter((k) => L[k] && pagesBySlug.has(L[k] + "index.html")).map((k) => nav(k, ui[k], tool === k)).join("\n      ")}
     </nav>
     ${alt ? `<a href="${href(alt.slug.replace(/index\.html$/, ""))}" hreflang="${alt.lang}" lang="${alt.lang}" title="${ui.otherLangLabel}" class="lang">${ui.otherLang}</a>` : ""}
   </div>

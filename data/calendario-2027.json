@@ -1,0 +1,345 @@
+{
+ "anio": 2027,
+ "fuente": {
+  "titulo": "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027",
+  "boe": "BOE-A-2026-21254",
+  "fecha": "2026-10-13",
+  "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"
+ },
+ "festivos": [
+  {
+   "fecha": "2027-01-01",
+   "nombre": "Año Nuevo",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-01-06",
+   "nombre": "Epifanía del Señor",
+   "tipo": "nacional-opcional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-03-01",
+   "nombre": "Día de Andalucía",
+   "tipo": "autonomica",
+   "ambito": [
+    "andalucia"
+   ]
+  },
+  {
+   "fecha": "2027-03-01",
+   "nombre": "Día de les Illes Balears",
+   "tipo": "autonomica",
+   "ambito": [
+    "baleares"
+   ]
+  },
+  {
+   "fecha": "2027-03-10",
+   "nombre": "Fiesta del Eid Fitr",
+   "tipo": "autonomica",
+   "ambito": [
+    "melilla"
+   ]
+  },
+  {
+   "fecha": "2027-03-19",
+   "nombre": "San José",
+   "tipo": "nacional-opcional",
+   "ambito": [
+    "comunidad-valenciana",
+    "galicia",
+    "madrid",
+    "murcia",
+    "navarra"
+   ]
+  },
+  {
+   "fecha": "2027-03-25",
+   "nombre": "Jueves Santo",
+   "tipo": "nacional-opcional",
+   "ambito": [
+    "andalucia",
+    "aragon",
+    "asturias",
+    "baleares",
+    "canarias",
+    "cantabria",
+    "castilla-la-mancha",
+    "castilla-y-leon",
+    "ceuta",
+    "extremadura",
+    "galicia",
+    "la-rioja",
+    "madrid",
+    "melilla",
+    "murcia",
+    "navarra",
+    "pais-vasco"
+   ]
+  },
+  {
+   "fecha": "2027-03-26",
+   "nombre": "Viernes Santo",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-03-29",
+   "nombre": "Lunes de Pascua",
+   "tipo": "autonomica",
+   "ambito": [
+    "baleares",
+    "cataluna",
+    "comunidad-valenciana",
+    "la-rioja",
+    "navarra",
+    "pais-vasco"
+   ]
+  },
+  {
+   "fecha": "2027-04-23",
+   "nombre": "San Jorge/Día de Aragón",
+   "tipo": "autonomica",
+   "ambito": [
+    "aragon"
+   ]
+  },
+  {
+   "fecha": "2027-04-23",
+   "nombre": "Fiesta de Castilla y León",
+   "tipo": "autonomica",
+   "ambito": [
+    "castilla-y-leon"
+   ]
+  },
+  {
+   "fecha": "2027-05-01",
+   "nombre": "Fiesta del Trabajo",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-05-17",
+   "nombre": "Día de las Letras Gallegas",
+   "tipo": "autonomica",
+   "ambito": [
+    "galicia"
+   ]
+  },
+  {
+   "fecha": "2027-05-17",
+   "nombre": "Eidul Adha-Fiesta Sacrificio",
+   "tipo": "autonomica",
+   "ambito": [
+    "ceuta"
+   ]
+  },
+  {
+   "fecha": "2027-05-17",
+   "nombre": "Fiesta Sacrificio-Aid Al Adha",
+   "tipo": "autonomica",
+   "ambito": [
+    "melilla"
+   ]
+  },
+  {
+   "fecha": "2027-05-27",
+   "nombre": "Corpus Christi",
+   "tipo": "autonomica",
+   "ambito": [
+    "castilla-la-mancha"
+   ]
+  },
+  {
+   "fecha": "2027-05-31",
+   "nombre": "Día de Castilla-La Mancha",
+   "tipo": "autonomica",
+   "ambito": [
+    "castilla-la-mancha"
+   ]
+  },
+  {
+   "fecha": "2027-06-09",
+   "nombre": "Día de la Región de Murcia",
+   "tipo": "autonomica",
+   "ambito": [
+    "murcia"
+   ]
+  },
+  {
+   "fecha": "2027-06-09",
+   "nombre": "Día de La Rioja",
+   "tipo": "autonomica",
+   "ambito": [
+    "la-rioja"
+   ]
+  },
+  {
+   "fecha": "2027-06-24",
+   "nombre": "Día de San Juan",
+   "tipo": "autonomica",
+   "ambito": [
+    "cataluna"
+   ]
+  },
+  {
+   "fecha": "2027-07-28",
+   "nombre": "Día de las Instituciones de Cantabria",
+   "tipo": "autonomica",
+   "ambito": [
+    "cantabria"
+   ]
+  },
+  {
+   "fecha": "2027-08-05",
+   "nombre": "Nuestra Señora de África",
+   "tipo": "autonomica",
+   "ambito": [
+    "ceuta"
+   ]
+  },
+  {
+   "fecha": "2027-08-16",
+   "nombre": "Lunes siguiente a asunción de la Virgen",
+   "tipo": "nacional-opcional",
+   "ambito": [
+    "andalucia",
+    "aragon",
+    "asturias",
+    "canarias",
+    "castilla-y-leon",
+    "madrid"
+   ]
+  },
+  {
+   "fecha": "2027-09-08",
+   "nombre": "Día de Asturias",
+   "tipo": "autonomica",
+   "ambito": [
+    "asturias"
+   ]
+  },
+  {
+   "fecha": "2027-09-08",
+   "nombre": "Día de Extremadura",
+   "tipo": "autonomica",
+   "ambito": [
+    "extremadura"
+   ]
+  },
+  {
+   "fecha": "2027-09-11",
+   "nombre": "Fiesta Nacional de Cataluña",
+   "tipo": "autonomica",
+   "ambito": [
+    "cataluna"
+   ]
+  },
+  {
+   "fecha": "2027-09-15",
+   "nombre": "La Bien Aparecida",
+   "tipo": "autonomica",
+   "ambito": [
+    "cantabria"
+   ]
+  },
+  {
+   "fecha": "2027-10-07",
+   "nombre": "Aniversario 1er Gobierno Euskadi",
+   "tipo": "autonomica",
+   "ambito": [
+    "pais-vasco"
+   ]
+  },
+  {
+   "fecha": "2027-10-09",
+   "nombre": "Día de la Comunitat Valenciana",
+   "tipo": "autonomica",
+   "ambito": [
+    "comunidad-valenciana"
+   ]
+  },
+  {
+   "fecha": "2027-10-11",
+   "nombre": "Sustitución 15 de agosto",
+   "tipo": "autonomica",
+   "ambito": [
+    "extremadura"
+   ]
+  },
+  {
+   "fecha": "2027-10-12",
+   "nombre": "Fiesta Nacional de España",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-11-01",
+   "nombre": "Todos los Santos",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-12-06",
+   "nombre": "Día de la Constitución Española",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-12-08",
+   "nombre": "Inmaculada Concepción",
+   "tipo": "nacional",
+   "ambito": "todas"
+  },
+  {
+   "fecha": "2027-12-25",
+   "nombre": "Natividad del Señor",
+   "tipo": "nacional",
+   "ambito": "todas"
+  }
+ ],
+ "islasCanarias": [
+  {
+   "isla": "El Hierro",
+   "fecha": "2027-09-24",
+   "nombre": "Nuestra Señora de los Reyes"
+  },
+  {
+   "isla": "Fuerteventura",
+   "fecha": "2027-09-17",
+   "nombre": "Nuestra Señora de la Peña"
+  },
+  {
+   "isla": "Gran Canaria",
+   "fecha": "2027-09-08",
+   "nombre": "Nuestra Señora del Pino"
+  },
+  {
+   "isla": "La Gomera",
+   "fecha": "2027-10-04",
+   "nombre": "Nuestra Señora de Guadalupe"
+  },
+  {
+   "isla": "La Palma",
+   "fecha": "2027-08-05",
+   "nombre": "Nuestra Señora de las Nieves"
+  },
+  {
+   "isla": "Lanzarote y La Graciosa",
+   "fecha": "2027-09-15",
+   "nombre": "Nuestra Señora de los Volcanes"
+  },
+  {
+   "isla": "Tenerife",
+   "fecha": "2027-02-02",
+   "nombre": "Virgen de la Candelaria"
+  }
+ ],
+ "aran": {
+  "sustituye": "2027-03-29",
+  "por": "2027-06-17",
+  "nombre": "Fiesta de Arán"
+ }
+}

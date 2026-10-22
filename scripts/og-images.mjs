@@ -23,10 +23,12 @@ const TAGS = {
   transcribe: { es: "Audio a texto", en: "Audio to text", color: "#10b981" },
   sueldo: { es: "Sueldo neto 2026", color: "#34d399" },
   guias: { es: "Guía", color: "#a5b4fc" },
+  calendario: { es: "Calendario 2027", color: "#fb7185" },
 };
 function sectionOf(meta, slug) {
   const dir = slug.includes("/") ? slug.replace(/^en\//, "").split("/")[0] : "";
   if (dir === "guias") return "guias";
+  if (dir === "calendario-laboral-2027") return "calendario";
   if (dir === "luz") return "luz";
   if (dir === "calculadora-sueldo-neto") return "sueldo";
   if (dir === "subtitulos-animados" || dir === "animated-captions") return "captions";
@@ -51,6 +53,8 @@ const { itpRegionPages } = await import("./itp-pages.mjs");
 for (const g of itpRegionPages(site.ownerName)) pages.push({ lang: "es", slug: g.slug, title: g.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], lead: g.description, section: null });
 const { sueldoPages, sueldoGuias } = await import("./sueldo-pages.mjs");
 for (const g of [...sueldoPages(site.ownerName), ...sueldoGuias(site.ownerName)]) pages.push({ lang: "es", slug: g.slug, title: g.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], lead: g.description, section: "sueldo" });
+const { calendarioPages } = await import("./calendario-pages.mjs");
+for (const g of calendarioPages(site.ownerName)) pages.push({ lang: "es", slug: g.slug, title: g.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], lead: g.description, section: "calendario" });
 // Solo algunas páginas: node scripts/og-images.mjs <texto-del-slug>
 const only = process.argv[2];
 if (only) pages.splice(0, pages.length, ...pages.filter((p) => p.slug.includes(only)));

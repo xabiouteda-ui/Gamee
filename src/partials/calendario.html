@@ -1,0 +1,78 @@
+<section class="tool card cal" id="calendario" aria-label="Calendario laboral 2027" data-ccaa="{{cal.ccaa}}" data-json="{{root}}data/calendario-2027.json">
+  <form class="cal-form" id="cal-form" novalidate>
+    <label>Comunidad autónoma
+      <select id="cal-ccaa">
+        <option value="andalucia">Andalucía</option>
+        <option value="aragon">Aragón</option>
+        <option value="asturias">Asturias</option>
+        <option value="baleares">Illes Balears</option>
+        <option value="canarias">Canarias</option>
+        <option value="cantabria">Cantabria</option>
+        <option value="castilla-la-mancha">Castilla-La Mancha</option>
+        <option value="castilla-y-leon">Castilla y León</option>
+        <option value="cataluna">Cataluña</option>
+        <option value="comunidad-valenciana">Comunitat Valenciana</option>
+        <option value="extremadura">Extremadura</option>
+        <option value="galicia">Galicia</option>
+        <option value="madrid">Comunidad de Madrid</option>
+        <option value="murcia">Región de Murcia</option>
+        <option value="navarra">Navarra</option>
+        <option value="pais-vasco">País Vasco</option>
+        <option value="la-rioja">La Rioja</option>
+        <option value="ceuta">Ceuta</option>
+        <option value="melilla">Melilla</option>
+      </select>
+    </label>
+    <label id="cal-isla-wrap" hidden>Isla
+      <select id="cal-isla">
+        <option value="">Elige tu isla</option>
+        <option>El Hierro</option><option>Fuerteventura</option><option>Gran Canaria</option><option>La Gomera</option>
+        <option>La Palma</option><option>Lanzarote y La Graciosa</option><option>Tenerife</option>
+      </select>
+    </label>
+    <label class="cal-check" id="cal-aran-wrap" hidden><input type="checkbox" id="cal-aran"> Vivo en el Valle de Arán</label>
+    <details class="cal-locales">
+      <summary>Añadir las 2 fiestas locales de tu municipio</summary>
+      <div class="cal-locales-row">
+        <label>Fiesta local 1 <input type="date" id="cal-local1" min="2027-01-01" max="2027-12-31"></label>
+        <label>Fiesta local 2 <input type="date" id="cal-local2" min="2027-01-01" max="2027-12-31"></label>
+      </div>
+      <p class="muted small">Cada ayuntamiento elige dos y se publican en el boletín de tu provincia o comunidad, normalmente a finales de año.</p>
+    </details>
+  </form>
+
+  <div class="cal-stats" aria-live="polite">
+    <div><strong id="cal-n-fest">12</strong><span>festivos</span></div>
+    <div><strong id="cal-n-lab">251</strong><span>días laborables</span></div>
+    <div><strong id="cal-n-puentes">6</strong><span>puentes sin pedir días</span></div>
+  </div>
+
+  <h2 class="cal-h">Tu calendario de 2027</h2>
+  <div class="cal-legend" aria-hidden="true"><span class="lg-f">Festivo</span><span class="lg-l">Fiesta local</span><span class="lg-v">Vacaciones del plan</span><span class="lg-w">Fin de semana</span></div>
+  <div class="cal-year" id="cal-year"></div>
+
+  <div class="cal-plan">
+    <h3>¿Cuántos días de vacaciones vas a pedir?</h3>
+    <label class="cal-plan-n">Días de vacaciones para puentes
+      <input type="range" id="cal-dias" min="1" max="15" value="5" aria-describedby="cal-dias-out">
+      <output id="cal-dias-out">5 días</output>
+    </label>
+    <p class="cal-plan-res" id="cal-plan-res"></p>
+    <ol class="cal-plan-list" id="cal-plan-list"></ol>
+  </div>
+
+  <div class="cal-rango">
+    <h3>Días laborables entre dos fechas</h3>
+    <div class="cal-locales-row">
+      <label>Desde <input type="date" id="cal-desde" value="2027-01-01" min="2027-01-01" max="2027-12-31"></label>
+      <label>Hasta <input type="date" id="cal-hasta" value="2027-12-31" min="2027-01-01" max="2027-12-31"></label>
+    </div>
+    <p id="cal-rango-res" class="cal-rango-res"></p>
+  </div>
+
+  <div class="cal-actions">
+    <button type="button" class="btn btn-primary" id="cal-ics">Añadir los festivos a mi calendario (.ics)</button>
+    <button type="button" class="btn" id="cal-link">Copiar enlace</button>
+  </div>
+  <p class="muted small">Fuente: relación de fiestas laborales para 2027 publicada en el BOE el 13 de octubre de 2026 (BOE-A-2026-21254). Todo se calcula en tu navegador.</p>
+</section>
