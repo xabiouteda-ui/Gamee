@@ -56,6 +56,30 @@ function ranking(extra) {
   return filas;
 }
 
+// Tabla del índice: lo que se paga en cada comunidad con los mismos vehículos de ejemplo, de más barata a más cara.
+// Sustituye en Google a las páginas por comunidad, que se parecían demasiado entre sí.
+export function itpTablaTodas(root) {
+  const casos = [
+    ["Seminuevo de 2 años, 16.000 €", (k) => calc(k, { fechaMatric: matric(2), precio: 16000 })],
+    ["Coche de 6 años, 9.500 €", (k) => calc(k, { fechaMatric: matric(6), precio: 9500 })],
+    ["Coche de 16 años, 2.000 €", (k) => calc(k, { fechaMatric: matric(16), precio: 2000 })],
+    ["Moto de 4 años, 5.000 €", (k) => calcular({ ...MOTO, ccaa: k, fechaMatric: matric(4), precio: 5000 })],
+  ];
+  const filas = Object.keys(ITP_SLUGS).map((k) => ({ k, c: casos.map(([, f]) => f(k).cuota) }));
+  filas.sort((a, b) => a.c[1] - b.c[1] || a.c[0] - b.c[0] || REGLAS[a.k].nombre.localeCompare(REGLAS[b.k].nombre, "es"));
+  const minMax = casos.map((_, i) => [Math.min(...filas.map((f) => f.c[i])), Math.max(...filas.map((f) => f.c[i]))]);
+  const celda = (v, i) => v === minMax[i][0] ? `<td><strong>${eur(v)}</strong></td>` : `<td>${eur(v)}</td>`;
+  const dif = minMax[1][1] - minMax[1][0];
+  return `<p>El mismo coche no paga lo mismo en todas partes. Con el coche de 6 años comprado por 9.500 €, la diferencia entre la comunidad más barata y la más cara es de <strong>${eur(dif)}</strong>. En negrita, el importe más bajo de cada columna.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Comunidad</th>${casos.map(([t]) => `<th scope="col">${t}</th>`).join("")}</tr></thead>
+      <tbody>${filas.map(({ k, c }) => `<tr><td><a href="${root}calculadora-itp-coche/${ITP_SLUGS[k]}.html">${esc(REGLAS[k].nombre)}</a></td>${c.map(celda).join("")}</tr>`).join("\n")}</tbody>
+    </table>
+  </div>
+  <p class="muted small">Coche de gasolina de 1.598 cc y 11 caballos fiscales que nuevo vale 22.000 € en las tablas de Hacienda; moto de 650 cc que nueva vale 8.000 €. Compra a un particular el 7 de octubre de 2026. Ordenado por el coche de 6 años.</p>`;
+}
+
 export function itpRegionPages(owner) {
   return Object.entries(ITP_SLUGS).map(([key, slug]) => {
     const R = REGLAS[key], nombre = R.nombre, corto = CORTO[key] || nombre;

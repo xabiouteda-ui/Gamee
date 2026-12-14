@@ -12,7 +12,7 @@ import { dayStats } from "./assets/js/luz/pvpc.js";
 import { madridDate } from "./assets/js/luz/hoy.js";
 import { RULES } from "./assets/js/luz/core.js";
 import { computeStudy, studyCSV } from "./assets/js/luz/estudio.js";
-import { itpRegionPages, ITP_SLUGS } from "./scripts/itp-pages.mjs";
+import { itpRegionPages, itpTablaTodas, ITP_SLUGS } from "./scripts/itp-pages.mjs";
 import { sueldoPages, sueldoGuias, sueldoTabla, sueldoTablaMes } from "./scripts/sueldo-pages.mjs";
 import { calendarioPages, calTablaTodas, calTablaNacional, CAL_DIR } from "./scripts/calendario-pages.mjs";
 // Sueldos «X euros brutos» que se quedan en Google (los más buscados); el resto lleva noindex.
@@ -128,10 +128,12 @@ function readPages() {
   if (!neveraOn) for (const p of pages) if (p.tool === "nevera") p.noindex = true;
   // Calidad para AdSense («contenido de poco valor»): la versión inglesa es escasa y casi nadie la busca, y las
   // páginas «X euros brutos» se parecen mucho entre sí. Siguen accesibles, pero fuera de Google y del sitemap,
-  // salvo los sueldos más buscados.
+  // salvo los sueldos más buscados. Lo mismo con el ITP por comunidad (diciembre de 2026: Google rastreaba esas 17
+  // páginas y no las indexaba); en Google queda la calculadora general con la tabla de todas las comunidades.
   for (const p of pages) {
     if (p.lang === "en") p.noindex = true;
     if (/\/\d+-euros-brutos\.html$/.test(p.slug) && !SUELDOS_INDEXADOS.includes(p.sueldo.bruto)) p.noindex = true;
+    if (p.itpCcaa) p.noindex = true;
   }
   const bySlug = new Map(pages.map((p) => [p.slug, p]));
   for (const p of pages) if (p.alt != null && bySlug.get(p.alt)?.noindex) delete p.alt;
@@ -522,6 +524,7 @@ function layout(page, pagesBySlug) {
     .replace("{{sueldoTabla}}", () => sueldoTabla(page.sueldo?.bruto ?? null, root))
     .replace("{{sueldoTablaMes}}", () => sueldoTablaMes())
     .replace("{{calTablaTodas}}", () => calTablaTodas(root))
+    .replace("{{itpTablaTodas}}", () => itpTablaTodas(root))
     .replace("{{calTablaNacional}}", () => calTablaNacional())
     .replace("{{homeLuz}}", () => homeLuz(root))
     .replace("{{byline}}", () => page.article ? byline(page.article, root) : "")

@@ -58,6 +58,10 @@ dominio es nuevo (Google rastrea poco) y casi no hay enlaces externos. Los víde
 ### Fase 2 · 13/10 – 31/10 — Indexación, primeros enlaces y calidad para AdSense
 - [x] 16/10: rechazo de AdSense por «contenido de poco valor». Sección de guías firmadas (4 artículos), «Sobre nosotros»
       en primera persona y noindex para el inglés, 19 sueldos poco buscados y 3 páginas de subtítulos repetidas.
+- [x] 14/12: Search Console con 21 páginas indexadas, 66 «rastreadas, sin indexar» y 0 clics en 28 días; AdSense sigue
+      en «contenido de poco valor» (26/10). Fuera de Google las 17 páginas del ITP por comunidad (parecido medio del 60 %);
+      la calculadora general gana una tabla con lo que se paga en cada comunidad. Calendario 2027: cada comunidad explica
+      sus festivos propios, con quién los comparte y qué fiestas caen en domingo (parecido medio del 64 % al 55 %).
 - [ ] Una guía nueva por semana hasta pedir la revisión (próximas: PVPC o mercado libre con datos reales, paro, finiquito).
 - [ ] Pedir indexación de las guías en Search Console y volver a pedir revisión de AdSense hacia el 20/11.
 - [ ] **Tú:** GitHub → Settings → Pages → marcar «Enforce HTTPS» (hoy la web también responde por http).

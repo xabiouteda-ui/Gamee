@@ -28,6 +28,51 @@ const lista = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a.at(-1
 const dias = (n) => (n === 1 ? "1 día" : `${n} días`);
 const rango = (p) => rangoTexto(p.desde, p.hasta);
 
+// Qué celebra cada fiesta propia. Solo hechos históricos o religiosos conocidos; la fecha de 2027 sale siempre del BOE.
+const QUE_CELEBRA = {
+  "Día de Andalucía": "Recuerda el referéndum del 28 de febrero de 1980, que abrió a Andalucía la vía rápida a la autonomía. En 2027 el 28 de febrero cae en domingo y la fiesta pasa al lunes 1 de marzo.",
+  "Día de les Illes Balears": "Conmemora la entrada en vigor del Estatuto de Autonomía de las Illes Balears, el 1 de marzo de 1983.",
+  "Fiesta del Eid Fitr": "La fiesta musulmana que cierra el mes de Ramadán. Su fecha depende del calendario lunar y cambia cada año.",
+  "Eidul Adha-Fiesta Sacrificio": "La Fiesta del Sacrificio, una de las dos grandes fiestas musulmanas. Su fecha sigue el calendario lunar y cambia cada año.",
+  "Fiesta Sacrificio-Aid Al Adha": "La Fiesta del Sacrificio, una de las dos grandes fiestas musulmanas. Su fecha sigue el calendario lunar y cambia cada año.",
+  "San Jorge/Día de Aragón": "San Jorge es el patrón de Aragón, y su día es también la fiesta de la comunidad.",
+  "Fiesta de Castilla y León": "Recuerda la batalla de Villalar del 23 de abril de 1521, en la que fueron derrotados los comuneros de Castilla.",
+  "Día de las Letras Gallegas": "Homenajea cada año a un autor en lengua gallega. La fecha recuerda la publicación de «Cantares gallegos» de Rosalía de Castro, el 17 de mayo de 1863.",
+  "Corpus Christi": "Fiesta religiosa que se celebra en jueves, sesenta días después del Domingo de Resurrección. En Castilla-La Mancha tiene mucha tradición, sobre todo en Toledo.",
+  "Día de Castilla-La Mancha": "Conmemora la primera sesión de las Cortes de Castilla-La Mancha, el 31 de mayo de 1983.",
+  "Día de la Región de Murcia": "Recuerda la aprobación del Estatuto de Autonomía de la Región de Murcia, el 9 de junio de 1982.",
+  "Día de La Rioja": "Recuerda la aprobación del Estatuto de Autonomía de La Rioja, el 9 de junio de 1982.",
+  "Día de San Juan": "Sant Joan, con la verbena de la noche anterior, una de las fiestas más celebradas en Cataluña.",
+  "Día de las Instituciones de Cantabria": "Recuerda la constitución de la Provincia de Cantabria el 28 de julio de 1778.",
+  "Nuestra Señora de África": "La patrona de Ceuta.",
+  "Día de Asturias": "Coincide con la festividad de la Virgen de Covadonga, patrona de Asturias.",
+  "Día de Extremadura": "Coincide con la festividad de la Virgen de Guadalupe, patrona de Extremadura.",
+  "Fiesta Nacional de Cataluña": "La Diada recuerda la caída de Barcelona el 11 de septiembre de 1714, al final de la Guerra de Sucesión.",
+  "La Bien Aparecida": "La patrona de Cantabria, con santuario en Hoz de Marrón (Ampuero).",
+  "Aniversario 1er Gobierno Euskadi": "Recuerda la constitución del primer Gobierno Vasco el 7 de octubre de 1936.",
+  "Día de la Comunitat Valenciana": "Conmemora la entrada de Jaime I en Valencia el 9 de octubre de 1238.",
+  "Sustitución 15 de agosto": "Sustituye a la Asunción, que en 2027 cae en domingo.",
+};
+// Fiestas de la propia comunidad que en 2027 caen en domingo y no se trasladan (no figuran en el BOE para 2027).
+const PROPIA_EN_DOMINGO = {
+  madrid: "la Fiesta de la Comunidad de Madrid (2 de mayo)",
+  canarias: "el Día de Canarias (30 de mayo)",
+  galicia: "el Día Nacional de Galicia (25 de julio)",
+};
+
+// Para un festivo que no es de toda España: en qué otras comunidades se celebra esa misma fiesta (según el BOE).
+function compartido(fecha, nombreFest, k) {
+  const ambito = DATA.festivos.find((y) => y.fecha === fecha && y.nombre === nombreFest)?.ambito || [k];
+  const otras = Object.keys(COMUNIDADES).filter((x) => x !== k && ambito.includes(x));
+  const total = Object.keys(COMUNIDADES).length;
+  if (!otras.length) return `solo es festivo en ${esc(nombre(k))}`;
+  if (otras.length >= total / 2) {
+    const no = Object.keys(COMUNIDADES).filter((x) => x !== k && !otras.includes(x)).map((x) => esc(COMUNIDADES[x]));
+    return `es festivo en ${otras.length + 1} de las ${total} comunidades y ciudades autónomas; no lo es en ${lista(no)}`;
+  }
+  return `también es festivo en ${lista(otras.map((x) => esc(COMUNIDADES[x])))}`;
+}
+
 function info(k, opciones = {}) {
   const f = festivos(DATA, k, opciones);
   return { f, r: resumenAnual(DATA, f), sin: puentesSinPedir(DATA, f), pts: puentes(DATA, f), plan5: planVacaciones(DATA, f, 5) };
@@ -78,6 +123,22 @@ ${DATA.islasCanarias.map((i) => `<tr><td>${esc(i.isla)}</td><td>${fechaLarga(i.f
 </tbody></table></div>` : "";
     const extraAran = k === "cataluna" ? `
   <p>En el Valle de Arán, el Lunes de Pascua (29 de marzo) se sustituye por la Fiesta de Arán, el jueves 17 de junio. Marca la casilla en el calendario para verlo.</p>` : "";
+    // Festivos que no son de toda España: con quién se comparten y qué celebran.
+    const noComunes = f.filter((x) => x.tipo !== "nacional" && DATA.festivos.some((y) => y.fecha === x.fecha && y.nombre === x.nombre && y.ambito !== "todas"));
+    const propiosHtml = noComunes.length ? `
+  <h2>Los festivos que no son en toda España</h2>
+  <p>${noComunes.length === 1 ? "Uno de los festivos" : `${noComunes.length} de los ${f.length} festivos`} de ${esc(nombre(k))} no ${noComunes.length === 1 ? "es común" : "son comunes"} a todo el país. Si trabajas con gente de otras comunidades, ${noComunes.length === 1 ? "es el día" : "son los días"} en que unos libran y otros no.</p>
+  <ul>${noComunes.map((x) => `<li><strong>${esc(x.nombre)}</strong>, ${fechaLarga(x.fecha)}: ${compartido(x.fecha, x.nombre, k)}.${QUE_CELEBRA[x.nombre] ? ` ${esc(QUE_CELEBRA[x.nombre])}` : ""}</li>`).join("")}</ul>` : "";
+    // La Asunción cae en domingo en 2027: quién la traslada y quién no.
+    const asuncion = f.find((x) => x.fecha === "2027-08-16") ? "La Asunción (15 de agosto) cae en domingo y aquí se traslada al lunes 16 de agosto, así que ese fin de semana es largo."
+      : f.find((x) => x.nombre === "Sustitución 15 de agosto") ? "La Asunción (15 de agosto) cae en domingo y aquí se traslada al lunes 11 de octubre, que queda pegado a la Fiesta Nacional del martes 12."
+      : "La Asunción (15 de agosto) cae en domingo y aquí no se traslada a otro día: ese festivo se pierde en 2027.";
+    const domingoHtml = `
+  <h2>Fiestas que caen en domingo en 2027</h2>
+  <p>${asuncion}${PROPIA_EN_DOMINGO[k] ? ` También cae en domingo ${esc(PROPIA_EN_DOMINGO[k])}, que en 2027 no se traslada.` : ""}</p>`;
+    // Respuesta propia sobre los festivos de Semana Santa y San José, que cambian de una comunidad a otra.
+    const tiene = (n) => f.some((x) => x.nombre === n);
+    const semanaSanta = `${tiene("Jueves Santo") ? "Sí, el Jueves Santo (25 de marzo) es festivo" : "No, el Jueves Santo (25 de marzo) no es festivo"} ${esc(en)}. El Viernes Santo (26 de marzo) es festivo en toda España. ${tiene("Lunes de Pascua") ? "Además, el Lunes de Pascua (29 de marzo) también es festivo" : "El Lunes de Pascua (29 de marzo) no es festivo"} ${esc(en)}${tiene("San José") ? ", y San José (viernes 19 de marzo) sí lo es" : ""}.`;
     const findeTxt = finde.length
       ? `${finde.length === 1 ? "Un festivo cae" : `${finde.length} festivos caen`} en fin de semana y no se recupera${finde.length === 1 ? "" : "n"}: ${lista(finde.map((x) => `${x.nombre} (${fechaLarga(x.fecha)})`))}.`
       : "Ningún festivo cae en fin de semana.";
@@ -93,6 +154,8 @@ ${DATA.islasCanarias.map((i) => `<tr><td>${esc(i.isla)}</td><td>${fechaLarga(i.f
   <h2>Festivos de 2027 ${esc(en)}</h2>
   <p>${propias.length ? `${propias.length === 1 ? `La fiesta propia de ${esc(nombre(k))} es` : `Las fiestas propias de ${esc(nombre(k))} son`} ${lista(propias.map((x) => `${esc(x.nombre)} (${fechaLarga(x.fecha)})`))}. ` : ""}${findeTxt}</p>
   ${tablaFestivos(f)}${extraCanarias}${extraAran}
+${propiosHtml}
+${domingoHtml}
 
   {{ad:content}}
 
@@ -120,12 +183,8 @@ ${DATA.islasCanarias.map((i) => `<tr><td>${esc(i.isla)}</td><td>${fechaLarga(i.f
     <div><p>${r.laborables} días de lunes a viernes que no son festivo nacional ni autonómico. Con las dos fiestas locales de tu municipio, normalmente ${r.laborables - 2}.</p></div>
   </details>
   <details>
-    <summary>¿Qué pasa si un festivo cae en sábado o domingo?</summary>
-    <div><p>Si cae en domingo, la comunidad puede trasladarlo al lunes, y así lo publica en su calendario. Si cae en sábado, no se recupera: quien trabaja de lunes a viernes lo pierde. ${findeTxt}</p></div>
-  </details>
-  <details>
-    <summary>¿Cuándo se conocen las fiestas locales de mi municipio?</summary>
-    <div><p>Cada ayuntamiento propone sus dos fiestas y se publican en el boletín oficial de la provincia o de la comunidad, normalmente entre octubre y diciembre. Puedes añadirlas en el calendario de arriba para recalcular tus días laborables y puentes.</p></div>
+    <summary>¿Es festivo el Jueves Santo ${esc(en)} en 2027?</summary>
+    <div><p>${semanaSanta}</p></div>
   </details>
 
   <p class="muted small">Fuente: Resolución de 8 de octubre de 2026 de la Dirección General de Trabajo (BOE-A-2026-21254, BOE de 13 de octubre de 2026)${k === "canarias" ? " y Decreto 115/2026 del Gobierno de Canarias" : ""}${k === "cataluna" ? " y Orden EMT/52/2026 de la Generalitat" : ""}. Días laborables contados de lunes a viernes.</p>
